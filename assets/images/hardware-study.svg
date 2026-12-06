@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" width="640" height="500" role="img" aria-labelledby="title desc">
+<title id="title">Connected hardware system concept</title><desc id="desc">Original conceptual engineering illustration. Not a schematic, simulation result, or photograph of completed hardware.</desc>
+<rect width="640" height="500" fill="#edf2f7"/>
+<g fill="none" stroke="#d8e2ec" stroke-width="1"><path d="M40 40h20m-10-10v20M580 40h20m-10-10v20M40 460h20m-10-10v20M580 460h20m-10-10v20"/></g>
+
+<rect x="62" y="76" width="516" height="350" rx="12" fill="#f8fafc" stroke="#b9cbdc" stroke-width="1.5"/>
+<g fill="#edf2f7" stroke="#b9cbdc"><circle cx="82" cy="96" r="5"/><circle cx="558" cy="96" r="5"/><circle cx="82" cy="406" r="5"/><circle cx="558" cy="406" r="5"/></g>
+<g stroke="#9bb5d2" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M115 246h72l34-34M115 263h60l46 24M320 151V116h124v70M279 151V103H154v72M419 212h80v-63M419 287h93v58H390M280 349v35H154v-55M341 349v48h107v-25"/><path d="M301 151v-21h-95M419 233h57v51M221 233h-26v-98M419 254h108M301 349v21h-93"/></g>
+<g stroke="#4d78ac" stroke-width="3"><path d="M258 169v-18M258 331v18M239 188h-18M401 188h18"/><path d="M279 169v-18M279 331v18M239 209h-18M401 209h18"/><path d="M300 169v-18M300 331v18M239 230h-18M401 230h18"/><path d="M321 169v-18M321 331v18M239 251h-18M401 251h18"/><path d="M342 169v-18M342 331v18M239 272h-18M401 272h18"/><path d="M363 169v-18M363 331v18M239 293h-18M401 293h18"/><path d="M384 169v-18M384 331v18M239 314h-18M401 314h18"/></g>
+<rect x="239" y="169" width="162" height="162" rx="5" fill="#102740"/>
+<rect x="252" y="182" width="136" height="136" rx="2" fill="none" stroke="#456180"/>
+<circle cx="267" cy="197" r="3" fill="#95b4dc"/>
+<g fill="#f8fafc" font-family="Arial,sans-serif" text-anchor="middle"><text x="320" y="246" font-size="17" letter-spacing="3">HARDWARE</text><text x="320" y="269" fill="#b2c9e4" font-size="11" letter-spacing="2">DEVICES &amp; SYSTEMS</text></g>
+<rect x="105" y="175" width="96" height="36" rx="3" fill="#d6e4f5" stroke="#4d78ac"/><text x="153" y="198" text-anchor="middle" fill="#205baf" font-family="monospace" font-size="12">POWER</text>
+<rect x="108" y="294" width="88" height="35" rx="3" fill="#e4ebf3" stroke="#849db7"/><text x="152" y="316" text-anchor="middle" fill="#526477" font-family="monospace" font-size="12">SENSING</text>
+<rect x="451" y="298" width="81" height="47" rx="3" fill="#d6e4f5" stroke="#4d78ac"/><text x="491" y="327" text-anchor="middle" fill="#205baf" font-family="monospace" font-size="12">LOGIC</text>
+<g fill="#9bb5d2"><rect x="430" y="177" width="27" height="13" rx="2"/><rect x="479" y="134" width="39" height="13" rx="2"/><rect x="187" y="127" width="16" height="23" rx="2"/><rect x="193" y="361" width="26" height="14" rx="2"/><rect x="435" y="359" width="26" height="14" rx="2"/></g>
+<g fill="#f8fafc" stroke="#4d78ac" stroke-width="2"><circle cx="115" cy="246" r="4"/><circle cx="115" cy="263" r="4"/><circle cx="527" cy="254" r="5"/><circle cx="476" cy="284" r="4"/><circle cx="206" cy="130" r="4"/></g>
+<g fill="#526477" font-family="monospace" font-size="10" letter-spacing="1"><text x="104" y="373">CIRCUIT DEVELOPMENT</text><text x="445" y="119">INTERFACES</text></g></svg>
