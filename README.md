@@ -45,22 +45,6 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Then open `http://127.0.0.1:8000/`.
 
-## Upload layout
 
-Put `index.html`, `.nojekyll`, `assets/`, and `projects/` directly at the GitHub repository root. Include `content/`, `templates/`, `tools/`, `.gitignore`, and this README to preserve the editable source.
-
-Keep paths such as `assets/documents/` and `assets/images/` intact. Numbered upload-batch folders are local wrappers and do not belong in the repository. When uploading a batch's `assets` folder, start from the repository root.
-
-Leave out `.git/`, `.qa/`, `.openai/`, `dist/`, `debug.log`, and the complete portfolio backup ZIP. ZIP files linked as individual project downloads under `assets/documents/projects/` belong with the website.
-
-The site's links are relative, so the same files support a domain root or a repository subpath.
-
-## Optional hosting package
-
-```powershell
-python tools/build.py --dist
-```
-
-This refreshes `dist/` with the public website. Its asset and project folders are synchronized with the source, removing obsolete staged files while preserving source files. The packaging regression tests cover stale output, read-only output, and redirected output paths.
 
 
