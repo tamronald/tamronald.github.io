@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <meta name="theme-color" content="#102740">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <title>$title</title>
+  <link rel="icon" href="${prefix}assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${prefix}assets/css/styles.css">
+  <script src="${prefix}assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="${home}#home" aria-label="Ronald Tam, home"><span class="monogram" aria-hidden="true">RT<span>.</span></span><span>Ronald Tam</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <a href="${home}#home" $home_current>Home</a>
+        <a href="${home}#about">About</a>
+        <a href="${home}#projects" $projects_current>Projects</a>
+        <a href="${home}#research">Research</a>
+        <a href="${home}#resume">Resume</a>
+        <a class="nav-contact" href="${home}#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">$main</main>
+  <footer class="site-footer">
+    <div class="container footer-inner"><a class="brand" href="${home}#home"><span class="monogram" aria-hidden="true">RT<span>.</span></span><span>Ronald Tam</span></a><p>Electrical &amp; Computer Engineering · Rice University</p><a href="${home}#home">Back to top</a></div>
+    <div class="container footer-note"><span>© <span data-year>2026</span> Ronald Tam</span><span>Designed for clarity. Built for what comes next.</span></div>
+  </footer>
+</body>
+</html>

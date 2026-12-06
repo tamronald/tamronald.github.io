@@ -1,0 +1,816 @@
+[
+  {
+    "slug": "utokyo-demand-forecasting",
+    "title": "University of Tokyo Electricity Demand Forecasting",
+    "category": "Devices & research",
+    "tags": [
+      "Time series models",
+      "Electricity demand",
+      "Python"
+    ],
+    "description": "Benchmarking time series foundation models for building electricity demand forecasting under sparse data.",
+    "status": "Research presentation",
+    "image": "assets/images/projects/utokyo-demand-forecasting/presentation-cover.png",
+    "image_alt": "Title slide of Investigating Fine Tuned TSFM under data sparsity, presented by Ronald Tam at HVG Lab on July 28, 2026",
+    "image_width": 1400,
+    "image_height": 788,
+    "image_caption": "Title slide from the University of Tokyo EMS presentation - 20 slides",
+    "overview": "During my research exchange internship at the University of Tokyo’s High Voltage Engineering Laboratory, I studied whether fine-tuning time series foundation models improves electricity demand forecasts when building data is sparse. The project includes an EMS presentation and a research manuscript co-authored with Masahiro Sato and Akiko Kumada.",
+    "objectives": "Determine whether and how to fine-tune forecasting models under sparse-data conditions, and examine whether adaptation patterns are consistent across Chronos-2, TimesFM 2.5, and Moirai 2 Small.",
+    "specifications": "Electricity consumption data covers 10 University of Tokyo buildings from 2020 to 2023. Experiments use four missing-data levels (0%, 25%, 50%, and 75%), three random seeds, and rolling temporal folds with 56-day training windows, 14-day testing windows, and 90-day shifts.",
+    "methodology": "Prepared building data, constructed rolling temporal folds, randomly masked training data, and linearly interpolated missing values. Compared zero-shot inference, full fine-tuning, and LoRA adaptation for rolling one-hour-ahead forecasts. Temperature and humidity covariates were included for Chronos-2.",
+    "testing": "Evaluated point-forecast error and probabilistic forecast quality using RMSE and CRPS in the presentation, with normalized NRMSE and nCRPS reported in the manuscript. Used the Diebold-Mariano test for pairwise comparisons and examined building-level model behavior as data sparsity increased.",
+    "results": "The presentation reports that zero-shot forecasting remained highly competitive and that fine-tuning did not consistently improve performance. Responses to sparsity varied by model and building, with Moirai zero-shot showing the strongest robustness in the reported study.",
+    "documents": [
+      {
+        "title": "EMS Presentation - Investigating Fine Tuned TSFM under data sparsity",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/EMS-Presentation.pdf",
+        "type": "presentation",
+        "slides": 20
+      },
+      {
+        "title": "When is Fine-Tuning Worth It?: Deploying Time Series Foundation Models under Sparse Data Conditions",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/EMS-TSFM-Research-Paper.pdf",
+        "type": "paper",
+        "pages": 8,
+        "note": "Research manuscript by Ronald Tam, Masahiro Sato, and Akiko Kumada."
+      },
+      {
+        "title": "Moirai - study notes",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Moirai-Study-Notes.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Handwritten notes on Moirai and time series forecasting."
+      },
+      {
+        "title": "Smoothing methods",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Smoothing-Methods-Notes.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Study notes on time series smoothing methods."
+      },
+      {
+        "title": "Deep learning",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Deep-Learning-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Handwritten neural-network concepts, diagrams, and study notes."
+      },
+      {
+        "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Neural-Machine-Translation-Attention-Paper.pdf",
+        "type": "reference",
+        "pages": 15,
+        "note": "Dzmitry Bahdanau, Kyunghyun Cho, and Yoshua Bengio. Background paper on attention-based neural machine translation."
+      },
+      {
+        "title": "Transformer model",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Transformer-Model-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Study notes and diagrams on Transformer architecture."
+      },
+      {
+        "title": "TimesFM - study notes",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/TimesFM-Study-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Reading notes on time series foundation models and TimesFM."
+      },
+      {
+        "title": "ARIMA model",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/ARIMA-Model-Notes.pdf",
+        "type": "note",
+        "pages": 3,
+        "note": "Handwritten notes and equations for autoregressive integrated moving-average models."
+      },
+      {
+        "title": "Estimation and linear models",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Estimation-and-Linear-Models-Notes.pdf",
+        "type": "note",
+        "pages": 3,
+        "note": "Study notes on estimation, linear models, and related equations."
+      },
+      {
+        "title": "Autocovariance",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Autocovariance-Notes.pdf",
+        "type": "note",
+        "pages": 4,
+        "note": "Handwritten definitions, diagrams, and calculations for autocovariance."
+      },
+      {
+        "title": "Noise processes",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Noise-Processes-Notes.pdf",
+        "type": "note",
+        "pages": 4,
+        "note": "Study notes on noise processes and time series models."
+      },
+      {
+        "title": "Electricity load forecasting using clustering and ARIMA model for energy management in buildings",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Building-Load-Forecasting-Clustering-ARIMA-Paper.pdf",
+        "type": "reference",
+        "pages": 15,
+        "note": "Bishnu Nepal, Motoi Yamaha, Aya Yokoe, and Toshiya Yamaji. Background paper on clustering and ARIMA for building electricity load forecasting."
+      },
+      {
+        "title": "LightGBM, random forests, XGBoost, gradient boosting, and decision trees",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Tree-Based-Machine-Learning-Notes.pdf",
+        "type": "note",
+        "pages": 4,
+        "note": "Comparison and study notes on tree-based machine-learning methods."
+      },
+      {
+        "title": "Moirai 2.0: When Less Is More for Time Series Forecasting",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Moirai-2-Reference-Paper.pdf",
+        "type": "reference",
+        "pages": 16,
+        "note": "Chenghao Liu and co-authors. Reference paper on Moirai 2.0 architecture, training, and forecasting."
+      },
+      {
+        "title": "Chronos-2: From Univariate to Universal Forecasting",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Chronos-2-Reference-Paper.pdf",
+        "type": "reference",
+        "pages": 31,
+        "note": "Abdul Fatir Ansari and co-authors. Technical report on Chronos-2 forecasting and covariate-informed tasks."
+      },
+      {
+        "title": "Unified Training of Universal Time Series Forecasting Transformers",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Moirai-Universal-Forecasting-Paper.pdf",
+        "type": "reference",
+        "pages": 25,
+        "note": "Gerald Woo and co-authors. Reference paper introducing the Moirai universal time series forecasting model."
+      },
+      {
+        "title": "EMS TSFM manuscript - annotated draft 1",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/EMS-TSFM-Annotated-Draft-1.pdf",
+        "type": "note",
+        "pages": 8,
+        "note": "Annotated working draft by Ronald Tam, Masahiro Sato, and Akiko Kumada. Included as supporting project material alongside the existing manuscript."
+      },
+      {
+        "title": "Scaling Laws for Neural Language Models",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Scaling-Laws-Neural-Language-Models-Paper.pdf",
+        "type": "reference",
+        "pages": 30,
+        "note": "Jared Kaplan and co-authors. Background paper on model, data, and compute scaling."
+      },
+      {
+        "title": "A Decoder-Only Foundation Model for Time-Series Forecasting",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/TimesFM-Foundation-Model-Paper.pdf",
+        "type": "reference",
+        "pages": 21,
+        "note": "Abhimanyu Das, Weihao Kong, Rajat Sen, and Yichen Zhou. Reference paper on the TimesFM forecasting approach."
+      },
+      {
+        "title": "Analysis of Building Electricity Use Pattern Using K-Means Clustering Algorithm by Determination of Better Initial Centroids and Number of Clusters",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Building-Electricity-K-Means-Clustering-Paper.pdf",
+        "type": "reference",
+        "pages": 17,
+        "note": "Bishnu Nepal, Motoi Yamaha, Hiroya Sahashi, and Aya Yokoe. Background paper on building electricity-use patterns and K-means clustering."
+      },
+      {
+        "title": "Understanding the Implicit Biases of Design Choices for Time Series Foundation Models",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/TSFM-Implicit-Design-Biases-Paper.pdf",
+        "type": "reference",
+        "pages": 54,
+        "note": "Annan Yu and co-authors. Background paper on how model design choices affect time series foundation models."
+      },
+      {
+        "title": "Attention Is All You Need",
+        "path": "../assets/documents/projects/utokyo-demand-forecasting/notes-references/Attention-Is-All-You-Need-Paper.pdf",
+        "type": "reference",
+        "pages": 15,
+        "note": "Ashish Vaswani and co-authors. Background paper introducing the Transformer architecture."
+      }
+    ],
+    "references_title": "Additional notes & references"
+  },
+  {
+    "slug": "carbon-nanotube-tpv",
+    "title": "Applications of Carbon Nanotubes on TPV Cells",
+    "category": "Devices & research",
+    "tags": [
+      "Semiconductor devices",
+      "Thermophotovoltaics",
+      "Modeling"
+    ],
+    "description": "Exploring carbon nanotube selective emitters and low-bandgap photovoltaic devices for thermophotovoltaic energy conversion.",
+    "status": "Research presentation",
+    "overview": "In Rice University’s Naik Lab, I investigated how carbon nanotubes could be used in thermophotovoltaic (TPV) systems. The presentation brings together a literature review, selective emitter concepts, barrier-free bipolar diode concepts, and preliminary electronic-property analysis.",
+    "objectives": "Explore carbon nanotubes as selective thermal emitters and as low-bandgap photovoltaic materials, and compare their electronic properties with conventional semiconductors used in energy conversion.",
+    "methodology": "Reviewed TPV and thermoelectric literature, examined a potential all-carbon-nanotube emitter-and-cell architecture, and used analytical expressions for zigzag nanotube bandgaps and carrier density. The presentation also examines a close-packed scaling assumption for comparing one-dimensional nanotubes with three-dimensional semiconductors.",
+    "schematics": "The slides include TPV system diagrams, selective-emitter concepts, barrier-free bipolar diode discussions, analytical derivations, and semiconductor comparison tables. Literature sources are identified in the presentation.",
+    "results": "The preliminary analysis discusses similarities between carbon nanotubes and common low-bandgap semiconductors, along with possible advantages for TPV applications. Efficiency figures discussed in the slides are literature values or theoretical estimates; they are not measurements from a fabricated device in this project.",
+    "documents": [
+      {
+        "title": "Applications of Carbon Nanotubes on TPV Cells",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/Applications-of-Carbon-Nanotubes-on-TPV-Cells.pdf",
+        "type": "presentation",
+        "slides": 22
+      },
+      {
+        "title": "Semiconductor comparison",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Semiconductor-Comparison.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Comparison sheet for semiconductor bandgaps and density-of-states values."
+      },
+      {
+        "title": "Research notes - February 10, 2026",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Notes-2026-02-10.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Handwritten research calculations and working notes."
+      },
+      {
+        "title": "Dipoles",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Dipole-Notes.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Handwritten notes on electric dipoles and related expressions."
+      },
+      {
+        "title": "An Analytical Derivation of the Density of States, Effective Mass, and Carrier Density for Achiral Carbon Nanotubes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Achiral-Carbon-Nanotubes-Analytical-Derivation-Paper.pdf",
+        "type": "reference",
+        "pages": 9,
+        "note": "Deji Akinwande, Yoshio Nishi, and H.-S. Philip Wong. IEEE Transactions on Electron Devices, 2008. Background paper on carbon-nanotube electronic properties."
+      },
+      {
+        "title": "Barrier-free bipolar diode notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Barrier-Free-Bipolar-Diode-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Device sketches, concepts, and working equations."
+      },
+      {
+        "title": "Bandgap derivation",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Bandgap-Derivation-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Handwritten bandgap derivations and intermediate calculations."
+      },
+      {
+        "title": "Achiral carbon nanotubes - analytical derivation notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Achiral-Carbon-Nanotubes-Reading-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Reading notes and derivations accompanying the density-of-states, effective-mass, and carrier-density paper."
+      },
+      {
+        "title": "Research notes - February 24, 2026",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Notes-2026-02-24.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Handwritten electronic-property calculations and research notes."
+      },
+      {
+        "title": "Non-Hermitian selective thermal emitter - reading notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Non-Hermitian-Selective-Emitter-Notes.pdf",
+        "type": "note",
+        "pages": 3,
+        "note": "Reading notes on selective thermal emission for thermophotovoltaics."
+      },
+      {
+        "title": "Silicon density of states",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Silicon-Density-of-States-Notes.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Silicon density-of-states calculations and semiconductor comparisons."
+      },
+      {
+        "title": "Thermoelectric comparison",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Thermoelectric-Comparison-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Working equations and comparison notes on thermoelectric conversion."
+      },
+      {
+        "title": "TPV survey (2006) - reading notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/TPV-Survey-2006-Reading-Notes.pdf",
+        "type": "note",
+        "pages": 3,
+        "note": "Literature notes on thermophotovoltaic systems and conversion concepts."
+      },
+      {
+        "title": "Density-of-states calculations",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Density-of-States-Calculations.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Handwritten derivations and intermediate density-of-states calculations."
+      },
+      {
+        "title": "Electron carrier-density derivation",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Electron-Carrier-Density-Derivation.pdf",
+        "type": "note",
+        "pages": 3,
+        "note": "Working derivations for electron carrier density."
+      },
+      {
+        "title": "Carbon nanotube density of states",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Carbon-Nanotube-Density-of-States-Notes.pdf",
+        "type": "note",
+        "pages": 3,
+        "note": "Notes on nanotube geometry, density of states, and related expressions."
+      },
+      {
+        "title": "TPV review (1994) - reading notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/TPV-Review-1994-Reading-Notes.pdf",
+        "type": "note",
+        "pages": 6,
+        "note": "Review notes on TPV components, thermal radiation, and system concepts."
+      },
+      {
+        "title": "Optimum selective emitters for efficient TPV conversion - reading notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Optimum-Selective-Emitters-Reading-Notes.pdf",
+        "type": "note",
+        "pages": 5,
+        "note": "Notes on selective emitters and thermophotovoltaic conversion."
+      },
+      {
+        "title": "Carbon nanotube paper - reading notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Carbon-Nanotube-Paper-Reading-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Working notes on carbon-nanotube optical and electronic properties."
+      },
+      {
+        "title": "Presentation notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Presentation-Notes.pdf",
+        "type": "note",
+        "pages": 3,
+        "note": "Handwritten notes and calculations for presenting the TPV research."
+      },
+      {
+        "title": "Electronic and structural properties of carbon nanotubes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Carbon-Nanotube-Electronic-Structural-Properties-Notes.pdf",
+        "type": "note",
+        "pages": 4,
+        "note": "Reading notes with reproduced figures and handwritten electronic-structure calculations."
+      },
+      {
+        "title": "Density of states - study notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Density-of-States-Study-Notes.pdf",
+        "type": "note",
+        "pages": 8,
+        "note": "Extended handwritten notes, diagrams, and derivations."
+      },
+      {
+        "title": "Diodes - study notes",
+        "path": "../assets/documents/projects/carbon-nanotube-tpv/notes-references/Diode-Study-Notes.pdf",
+        "type": "note",
+        "pages": 16,
+        "note": "Handwritten notes on diode behavior, semiconductor junctions, and device equations."
+      }
+    ],
+    "image": "assets/images/projects/carbon-nanotube-tpv/presentation-cover.png",
+    "image_alt": "Title slide of Applications of Carbon Nanotubes on TPV, presented by Ronald Tam in Naik Lab",
+    "image_width": 1400,
+    "image_height": 788,
+    "image_caption": "Title slide from the Naik Lab presentation - 22 slides",
+    "references_title": "Additional notes & references"
+  },
+  {
+    "slug": "axial-flux-generator",
+    "title": "Axial Flux Generator Design",
+    "category": "Power & energy",
+    "tags": [
+      "COMSOL",
+      "Electromagnetics",
+      "Generator design"
+    ],
+    "description": "Comparing generator topologies and modeling axial-flux magnetic fields with Rice Wind Energy.",
+    "status": "Modeling study",
+    "overview": "As part of the Rice Wind Energy Generator Team (January-August 2026), I compared axial- and radial-flux generator topologies and simulated axial-flux magnetic field distributions in COMSOL to evaluate design tradeoffs and guide prototype development.",
+    "objectives": "Compare generator topologies and use magnetic field modeling to inform prototype design decisions.",
+    "methodology": "Compared axial- and radial-flux configurations and used COMSOL Multiphysics to study axial-flux magnetic field distributions and evaluate design tradeoffs.",
+    "documents": []
+  },
+  {
+    "slug": "active-band-pass-filter",
+    "title": "Two-Stage Active Band-Pass Filter",
+    "category": "Circuits & hardware",
+    "tags": [
+      "LTspice",
+      "Analog circuits",
+      "MCP6002",
+      "WaveForms"
+    ],
+    "description": "Design, simulation, and bench testing of a two-stage MCP6002 active filter with approximately 20 dB passband gain.",
+    "status": "Laboratory project",
+    "image": "assets/images/projects/active-band-pass-filter/breadboard.jpg",
+    "image_alt": "Breadboard implementation of the two-stage MCP6002 active filter, with resistors, capacitors, and instrument connections",
+    "image_width": 1601,
+    "image_height": 1201,
+    "image_caption": "Breadboard implementation from the ELEC 240 lab report. Lab team: Brian Stevenson and Ronald Tam.",
+    "overview": "An ELEC 240 laboratory project at Rice University, completed with Brian Stevenson. We designed, simulated, constructed, and measured a two-stage active band-pass filter for DC removal and high-frequency attenuation in an audio signal path. Testing was performed on November 10, 2026, and the report was submitted on November 30, 2026.",
+    "objectives": "Target 20 dB ± 2 dB gain from 40 Hz to 15 kHz and no more than 3 dB gain above 200 kHz. Use both amplifiers in an MCP6002 and choose resistor and capacitor values from the specified E12 and E6 series.",
+    "specifications": "The circuit uses two cascaded inverting stages powered by ±2.5 V rails (5 V total). Nominal resistor values are 15 kΩ and 47 kΩ in Stage 1, and 10 kΩ and 33 kΩ in Stage 2. A 1 µF series input capacitor blocks DC, while a 100 pF capacitor across each feedback resistor reduces high-frequency gain.",
+    "methodology": "Derived each stage’s transfer function from its input and feedback impedances, then multiplied the stage responses to model the complete filter. Measured breadboard resistor values were used for analytical predictions. The two resistor ratios predict approximately 20.28 dB midband gain, while the frequency-dependent model predicts 20.14 dB at 5 kHz.",
+    "schematics": "Built the two-stage topology in LTspice and ran an AC sweep from 1 Hz to 1 MHz with 100 points per decade. The simulation used the report’s opamp.sub model, nominal component values, and separate overall and individual-stage gain and phase plots. The schematic and overall simulated response below are extracted from the report.",
+    "hardware": "Constructed the circuit on a breadboard using the MCP6002 dual op-amp, measured resistors, a non-polarized 1 µF input capacitor, and the two feedback capacitors. The stages shared a common ground with the instrumentation and used +2.5 V and -2.5 V supply rails.",
+    "testing": "Used the WaveForms Network Analyzer to record overall and individual-stage gain and phase from 1 Hz to 1 MHz, with 50 logarithmically spaced points and a 100 mV excitation. Overall gain was referenced to the original input. Cursor measurements checked 40 Hz, 5 kHz, 15 kHz, and 200 kHz, as well as the two approximately 17 dB crossings.",
+    "results": "All four reported specification checkpoints passed. At 5 kHz, measured gain was 20.15 dB, compared with the ideal prediction of 20.14 dB. The overall approximately 17 dB crossings occurred at 10.35 Hz and 23.98 kHz; these are complete-filter measurements rather than individual RC pole frequencies. The report discusses component tolerances, op-amp bandwidth, and breadboard parasitics as sources of differences between predicted and measured behavior.",
+    "measurements": [
+      {
+        "frequency": "40 Hz",
+        "measured": "19.98 dB",
+        "required": "18–22 dB",
+        "check": "Pass"
+      },
+      {
+        "frequency": "5 kHz",
+        "measured": "20.15 dB",
+        "required": "18–22 dB",
+        "check": "Pass"
+      },
+      {
+        "frequency": "15 kHz",
+        "measured": "18.89 dB",
+        "required": "18–22 dB",
+        "check": "Pass"
+      },
+      {
+        "frequency": "200 kHz",
+        "measured": "-9.69 dB",
+        "required": "≤ 3 dB",
+        "check": "Pass"
+      }
+    ],
+    "figures": [
+      {
+        "section": "schematics",
+        "path": "assets/images/projects/active-band-pass-filter/ltspice-schematic.jpeg",
+        "alt": "LTspice schematic showing two cascaded inverting op-amp stages with a series input capacitor and parallel feedback capacitors",
+        "caption": "LTspice schematic and AC sweep configuration, extracted from page 4 of the lab report.",
+        "width": 2046,
+        "height": 1216
+      },
+      {
+        "section": "schematics",
+        "path": "assets/images/projects/active-band-pass-filter/simulated-frequency-response.jpeg",
+        "alt": "LTspice overall gain and phase plot from 1 Hz to 1 MHz showing a near-20 dB midband and attenuation at low and high frequencies",
+        "caption": "Overall simulated magnitude and phase response, extracted from page 5 of the lab report.",
+        "width": 2046,
+        "height": 1215
+      },
+      {
+        "section": "testing",
+        "path": "assets/images/projects/active-band-pass-filter/measured-frequency-response.png",
+        "alt": "WaveForms measured overall magnitude and phase with cursor crossings at 10.35 Hz and 23.98 kHz, both approximately 17 dB",
+        "caption": "Measured overall response and approximately 17 dB crossings, extracted from page 11 of the lab report.",
+        "width": 1918,
+        "height": 945
+      },
+      {
+        "section": "results",
+        "path": "assets/images/projects/active-band-pass-filter/specification-checkpoints.png",
+        "alt": "WaveForms cursor readings of 19.98 dB at 40 Hz, 20.15 dB at 5 kHz, 18.89 dB at 15 kHz, and -9.69 dB at 200 kHz",
+        "caption": "Measured gain at the four specification checkpoints, extracted from page 11 of the lab report.",
+        "width": 1918,
+        "height": 942
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELEC 240 Lab 7 - Op Amps 2 Active Filter",
+        "path": "../assets/documents/projects/active-band-pass-filter/ELEC-240-Active-Filter-Lab-Report.pdf",
+        "type": "report",
+        "pages": 12
+      }
+    ]
+  },
+  {
+    "slug": "operational-amplifier-characterization",
+    "title": "Operational Amplifier Characterization",
+    "category": "Circuits & hardware",
+    "tags": [
+      "TL081",
+      "Analog circuits",
+      "WaveForms",
+      "Circuit testing"
+    ],
+    "description": "Open-loop and feedback-amplifier testing, including saturation, slew rate, bandwidth, and an active RC low-pass filter.",
+    "status": "Laboratory project",
+    "image": "assets/images/projects/operational-amplifier-characterization/breadboard.jpeg",
+    "image_alt": "Breadboard setup for the open-loop operational amplifier experiment, with the op amp, attenuation network, and instrument connections",
+    "image_width": 1405,
+    "image_height": 1108,
+    "image_caption": "Open-loop breadboard setup from page 3 of the ELEC 240 lab report. Lab team: Brian Stevenson and Ronald Tam.",
+    "overview": "An ELEC 240 laboratory project at Rice University, completed with Brian Stevenson. We investigated the behavior of a real operational amplifier with and without negative feedback, then added a feedback capacitor to create an active RC low-pass filter. Testing was performed on October 20, 2026, and the report was submitted on November 1, 2026.",
+    "objectives": "Characterize output saturation, loading effects, and slew-rate limits; verify the resistor-ratio gain of an inverting amplifier; measure its frequency response; and compare an active low-pass filter’s measured cutoff with the calculated RC value.",
+    "specifications": "Used a TL081 op amp with ±5 V supply rails, an Analog Discovery 3, and WaveForms. The report separates an equal-resistor inverting configuration from a higher-gain configuration with approximately 9.9 kΩ input resistance and 100.1 kΩ feedback resistance. The low-pass filter adds a recorded 2.2 nF capacitor in parallel with the feedback resistor.",
+    "methodology": "Compared open-loop saturation with negative-feedback operation. Predicted inverting gain using G = -RF/R1, checked unclipped inversion separately from clipped operation, and used frequency sweeps to identify bandwidth limits. For the active low-pass filter, calculated the RC corner using fc = 1/(2πRFC).",
+    "hardware": "Built the circuits on a breadboard with common-ground connections for the waveform generator and measurement channels. Reconfigured the input and feedback networks for open-loop testing, loading tests, equal-resistor inversion, higher-gain amplification, and an active RC low-pass response.",
+    "testing": "Recorded input and output waveforms in WaveForms to examine saturation and magnified transition edges for slew-rate measurement. Used the Network Analyzer to measure gain and phase. The report keeps the different loading configurations and earlier versus refined frequency sweeps separate, so results from different setups are not mixed.",
+    "results": "The refined high-gain sweep measured 20.05 dB at low frequency, compared with the predicted 20.10 dB, and an approximately 3 dB corner at 241.79 kHz. The output transition gave a slew rate of approximately 1.39 V/µs. Adding the feedback capacitor produced a measured low-pass cutoff near 723 Hz, compared with 722.71 Hz calculated from the recorded component values. The capacitor tolerance was not measured separately, so this nominal agreement is not a claim of measurement accuracy.",
+    "figures": [
+      {
+        "section": "testing",
+        "path": "assets/images/projects/operational-amplifier-characterization/open-loop-saturation.png",
+        "alt": "WaveForms oscilloscope capture showing a sinusoidal input and a saturated output in the open-loop op-amp circuit",
+        "caption": "Open-loop input and saturated output, extracted from page 4 of the lab report. The two channels use different vertical scales.",
+        "width": 1918,
+        "height": 1129
+      },
+      {
+        "section": "testing",
+        "path": "assets/images/projects/operational-amplifier-characterization/slew-rate-measurement.png",
+        "alt": "WaveForms cursor measurement across the falling output transition used to estimate the op-amp slew rate",
+        "caption": "Output transition measurement used for the report’s approximately 1.39 V/µs slew-rate estimate, extracted from page 7.",
+        "width": 1918,
+        "height": 1128
+      },
+      {
+        "section": "results",
+        "path": "assets/images/projects/operational-amplifier-characterization/inverting-amplifier-bandwidth.png",
+        "alt": "Refined inverting-amplifier Bode sweep with 20.05 dB low-frequency gain and 17.08 dB at 241.79 kHz",
+        "caption": "Refined high-gain inverting-amplifier frequency sweep, extracted from page 11 of the lab report.",
+        "width": 1918,
+        "height": 1132
+      },
+      {
+        "section": "results",
+        "path": "assets/images/projects/operational-amplifier-characterization/active-low-pass-response.png",
+        "alt": "Active RC low-pass response with gain readings of 19.97 dB at 83.66 Hz and 16.89 dB near 723 Hz",
+        "caption": "Active RC low-pass response and approximately 723 Hz measured corner, extracted from page 13 of the lab report.",
+        "width": 1917,
+        "height": 1128
+      }
+    ],
+    "documents": [
+      {
+        "title": "ELEC 240 Lab 6 - Operational Amplifiers",
+        "path": "../assets/documents/projects/operational-amplifier-characterization/ELEC-240-Operational-Amplifiers-Lab-Report.pdf",
+        "type": "report",
+        "pages": 14
+      }
+    ]
+  },
+  {
+    "slug": "induction-heating",
+    "title": "Induction Heater Prototype",
+    "category": "Power & energy",
+    "parent_project": "Stirling engine project",
+    "tags": [
+      "Power electronics",
+      "LC resonance",
+      "Circuit prototyping",
+      "Thermal storage"
+    ],
+    "description": "An induction-heating subsystem prototype for the Stirling engine and thermal-energy-storage project.",
+    "status": "Prototype in progress",
+    "visible": true,
+    "image": "assets/images/projects/induction-heating/prototype-detail.jpeg",
+    "image_alt": "Induction-heater prototype on perfboard with two toroidal chokes, power devices, capacitors, and a copper work coil",
+    "image_width": 1800,
+    "image_height": 1350,
+    "image_caption": "Induction-heater board and work-coil assembly during prototyping for the Stirling engine project.",
+    "overview": "Developing an induction-heating subsystem as part of the broader Stirling engine and thermal-energy-storage project at Rice University. The current work focuses on circuit assembly, the copper work coil, and planning the interface between electrical heating and thermal storage.",
+    "objectives": "Develop an electrically driven heat source for the Stirling engine project and explore how the heater interfaces with a storage container, thermal insulation, and an energy-storage medium.",
+    "methodology": "Circuit prototyping is documented alongside planning for container materials, insulation, and thermal-storage media. The working notes consider molten-salt and aluminum-based storage concepts as design options. The attached notes and background literature provide context for those investigations.",
+    "schematics": "The supplied reference schematic shows a two-MOSFET circuit with supply chokes, a resonant capacitor bank, and a work coil. It is credited to GreatScott! in the image and is included as a circuit reference, rather than an original schematic or a verified as-built drawing.",
+    "hardware": "The prototype photographs show a soldered perfboard assembly with two toroidal chokes, paired power devices, film capacitors, terminal blocks, and a wound copper work coil. The board and coil are documented from two angles during assembly.",
+    "figures": [
+      {
+        "section": "schematics",
+        "path": "assets/images/projects/induction-heating/reference-circuit.png",
+        "alt": "GreatScott! reference schematic showing two IRF540 MOSFETs, UF4007 diodes, two supply chokes, resonant capacitors, and the work coil",
+        "caption": "Supplied induction-heater reference schematic. Source marked GreatScott! in the image; the component labels describe that reference circuit.",
+        "width": 2796,
+        "height": 1290
+      },
+      {
+        "section": "hardware",
+        "path": "assets/images/projects/induction-heating/prototype-top.jpeg",
+        "alt": "Alternate view of the induction-heater perfboard, two toroidal chokes, capacitor bank, switching devices, and copper work coil",
+        "caption": "Alternate view of the assembled prototype board and work coil.",
+        "width": 1350,
+        "height": 1800
+      }
+    ],
+    "documents_title": "Notes & references",
+    "documents": [
+      {
+        "title": "Stirling engine working notes",
+        "path": "../assets/documents/projects/induction-heating/Stirling-Engine-Notes.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Stirling-cycle concepts, engine configurations, and external heat-source considerations."
+      },
+      {
+        "title": "Induction-heating circuit notes",
+        "path": "../assets/documents/projects/induction-heating/Induction-Heating-Circuit-Notes.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Handwritten circuit concepts and power-conversion equations."
+      },
+      {
+        "title": "Container material notes",
+        "path": "../assets/documents/projects/induction-heating/Container-Material-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Material candidates, induction-heating considerations, and thermal-sizing equations."
+      },
+      {
+        "title": "Molten-salt notes",
+        "path": "../assets/documents/projects/induction-heating/Molten-Salt-Notes.pdf",
+        "type": "note",
+        "pages": 2,
+        "note": "Storage-medium comparisons and preliminary heat-storage calculations."
+      },
+      {
+        "title": "Project notes - September 18, 2026",
+        "path": "../assets/documents/projects/induction-heating/Notes-2026-09-18.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Stirling-engine and aluminum-based thermal-storage planning."
+      },
+      {
+        "title": "Project notes - October 5, 2026",
+        "path": "../assets/documents/projects/induction-heating/Notes-2026-10-05.pdf",
+        "type": "note",
+        "pages": 1,
+        "note": "Container sizing, lining, and insulation concepts under consideration."
+      },
+      {
+        "title": "Thermal energy storage technologies and systems for concentrating solar power plants",
+        "path": "../assets/documents/projects/induction-heating/Thermal-Energy-Storage-Systems-Review.pdf",
+        "type": "reference",
+        "pages": 35,
+        "note": "Sarada Kuravi and co-authors. Background literature on thermal-storage design and system integration."
+      },
+      {
+        "title": "Molten salt as a thermal storage medium in solar Stirling engine systems: A review",
+        "path": "../assets/documents/projects/induction-heating/Molten-Salt-Stirling-Engine-Review.pdf",
+        "type": "reference",
+        "pages": 19,
+        "note": "Gerardo Janitra Puriadi Putra, Muhammad Aziz, and Nandy Putra. Background literature on molten-salt storage and Stirling engines."
+      },
+      {
+        "title": "Progress in Research and Development of Molten Chloride Salt Technology for Next Generation Concentrated Solar Power Plants",
+        "path": "../assets/documents/projects/induction-heating/Molten-Chloride-Salt-Technology-Review.pdf",
+        "type": "reference",
+        "pages": 15,
+        "note": "Wenjin Ding and Thomas Bauer. Background literature on molten chloride salts, material properties, and corrosion control."
+      }
+    ],
+    "section_titles": {
+      "schematics": "Circuit reference"
+    }
+  },
+  {
+    "slug": "video-game-controller",
+    "title": "Video Game Controller",
+    "category": "Digital & embedded",
+    "tags": [
+      "Embedded C",
+      "ADC",
+      "GPIO",
+      "UART"
+    ],
+    "description": "A microcontroller-based controller prototype with joystick and button input, serial output, and LED feedback.",
+    "status": "Embedded prototype",
+    "visible": true,
+    "image": "assets/images/projects/video-game-controller/controller-prototype.jpeg",
+    "image_alt": "Texas Instruments development board wired to a breadboard with a blue LED bar, resistors, and a pushbutton",
+    "image_width": 1350,
+    "image_height": 1800,
+    "image_caption": "Controller prototype: TI development board and breadboard-mounted LED feedback hardware.",
+    "overview": "This video game controller project combines embedded C firmware with a breadboard hardware prototype. The supplied firmware acquires two joystick axes and two button states, transmits a structured UART message, and updates a ten-segment LED bar. The photograph documents the development board, wiring, and illuminated LED hardware.",
+    "objectives": "Translate analog joystick movement and digital button presses into a consistent controller message, provide visible feedback for direction and button activity, and implement an inactivity-triggered sleep path with a button interrupt intended to wake the device.",
+    "specifications": "Two 12-bit ADC inputs are read sequentially and mapped from 0 to 4095 to approximately -100 to +100. Two active-low GPIO inputs represent the buttons. Ten GPIO outputs drive the LED bar. UART messages use the format [jx:<x>,jy:<y>,a:<button>,b:<button>] followed by a line ending.",
+    "methodology": "The main loop reads the buttons, polls each ADC conversion, scales the joystick values, and sends the controller state over UART using Texas Instruments DriverLib. Horizontal movement advances an LED chase in the corresponding direction. With the horizontal axis centered, button activity toggles the center LEDs; the idle state illuminates the center pair. LED effects advance one step per loop, while ADC acquisition and UART transmission use polling.",
+    "hardware": "The prototype uses a Texas Instruments development board connected by jumper wires to a solderless breadboard, an LED bar, resistors, and a pushbutton. Pin assignments and peripheral initialization are referenced through the generated ti_msp_dl_config.h configuration header.",
+    "testing": "The supplied photograph shows the LED bar powered on. The C file documents the implemented input, feedback, serial-message, and sleep logic. Rebuilding the firmware requires the matching TI SDK and generated peripheral configuration; those project files are separate from this source download.",
+    "results": "The firmware brings input acquisition, serial reporting, and LED feedback into a single control loop. An inactivity counter requests sleep with __WFI() after 600 consecutive centered, button-free iterations, using a dead-zone setting of 20. This threshold is expressed in loop iterations; timing depends on the clock configuration, polling, and UART transmission.",
+    "section_titles": {
+      "methodology": "Firmware design",
+      "testing": "Implementation evidence",
+      "results": "Controller behavior"
+    },
+    "documents": [
+      {
+        "title": "Controller firmware - gpio_toggle_output.c",
+        "path": "../assets/documents/projects/video-game-controller/gpio_toggle_output.c",
+        "type": "source",
+        "note": "Original supplied source file, including the Texas Instruments copyright and license notice. Peripheral setup depends on the separate generated ti_msp_dl_config.h file and TI SDK."
+      }
+    ]
+  },
+  {
+    "slug": "fpga-digital-logic",
+    "title": "FPGA and Digital Logic Design",
+    "category": "Digital & embedded",
+    "tags": [
+      "FPGA",
+      "Digital logic",
+      "Embedded systems"
+    ],
+    "description": "A future case study for digital architectures, logic verification, and FPGA implementation.",
+    "status": "Project placeholder",
+    "overview": "This page is reserved for FPGA and digital logic work. No specific FPGA design, implementation, or completed result has been supplied.",
+    "objectives": "To be added: intended application, functional requirements, interface behavior, and timing constraints.",
+    "specifications": "To be added: target device, clock rate, I/O, resource budget, reset behavior, and toolchain.",
+    "methodology": "To be added: architecture, HDL modules, state diagrams, verification strategy, and implementation flow.",
+    "schematics": "To be added: block diagrams, timing diagrams, testbenches, and simulation waveforms.",
+    "hardware": "To be added: development board, pin assignments, peripheral interfaces, and integration photographs.",
+    "testing": "To be added: functional tests, timing analysis, on-board verification, and reproducible build instructions.",
+    "results": "No timing closure, resource utilization, or functionality is claimed. Add supported results and design lessons when available.",
+    "documents": [],
+    "visible": false
+  },
+  {
+    "slug": "pcb-design",
+    "title": "PWM LED Dimmer PCB Design",
+    "category": "Circuits & hardware",
+    "tags": [
+      "KiCad",
+      "PCB layout",
+      "LMC555",
+      "Through-hole"
+    ],
+    "description": "A two-layer PCB for an LMC555-based PWM LED dimmer, developed from schematic capture through component placement and copper routing.",
+    "status": "Board layout",
+    "visible": true,
+    "image": "assets/images/projects/pcb-design/front-copper.svg",
+    "image_fit": "contain",
+    "image_alt": "KiCad front-copper PCB layout showing routed traces, through-hole pads, component references, and the board outline",
+    "image_width": 1000,
+    "image_height": 1010,
+    "image_caption": "Actual KiCad layout export: front copper, front silkscreen, and board outline.",
+    "overview": "An ELEC 240 PCB design lab by Brian Stevenson and Ronald Tam. The project translates an LMC555 PWM LED dimmer schematic into a compact two-layer, through-hole board. The supplied KiCad project includes the schematic, board layout, project settings, and symbol-library configuration.",
+    "objectives": "Develop a board layout for the timer-based LED dimmer, assign through-hole footprints, arrange the input and control components, and route the circuit across front and back copper layers. Preserve clear component references and lab-team identification in the board documentation.",
+    "specifications": "The rectangular outline measures 50.0 by 50.5 mm, with a configured board thickness of 1.6 mm. The design contains 16 through-hole footprints, front and back copper layers, and two copper zones. Key components include an LMC555 in a DIP-8 package, a 100 kohm potentiometer, two 1N4148 diodes, a red output LED, and a two-position input terminal labeled 5V in.",
+    "methodology": "The schematic separates the power-entry block from the PWM LED dimmer. The power-entry block contains a 1N5817 diode, a 10 uF capacitor, and a power-indicator LED. The timer circuit uses a potentiometer and two diodes in the timing network, a 10 nF timing capacitor, a 10 nF control-pin capacitor, and 100 nF supply decoupling. The board maps these symbols to through-hole footprints and routes the connections on front and back copper.",
+    "schematics": "A full-sheet PDF is also available in the design-files section.",
+    "hardware": "The layout uses a DIP timer package, axial resistors and diodes, radial and disc capacitors, a vertical potentiometer, LEDs, and a screw-terminal input. Separate front- and back-copper views show the saved routing and zone fills. These images document the CAD design stage.",
+    "section_titles": {
+      "schematics": "Circuit schematic",
+      "hardware": "Board layout"
+    },
+    "figures": [
+      {
+        "section": "schematics",
+        "path": "assets/images/projects/pcb-design/schematic.svg",
+        "alt": "ELEC 240 PWM LED dimmer schematic with LMC555 timer, potentiometer, diode timing network, and power-entry block",
+        "caption": "Full schematic exported from the supplied KiCad file; open the image for component-level detail.",
+        "width": 1414,
+        "height": 1000
+      },
+      {
+        "section": "hardware",
+        "path": "assets/images/projects/pcb-design/front-copper.svg",
+        "alt": "Front copper and silkscreen of the PWM LED dimmer PCB",
+        "caption": "Front copper and component-reference silkscreen, viewed from above.",
+        "width": 1000,
+        "height": 1010
+      },
+      {
+        "section": "hardware",
+        "path": "assets/images/projects/pcb-design/back-copper.svg",
+        "alt": "Back copper layout and through-hole pads of the PWM LED dimmer PCB",
+        "caption": "Back copper, shown in the same top-view orientation for comparison.",
+        "width": 1000,
+        "height": 1010
+      }
+    ],
+    "documents_title": "Design files",
+    "documents": [
+      {
+        "title": "Complete KiCad project",
+        "type": "archive",
+        "path": "../assets/documents/projects/pcb-design/PCB-Design-KiCad-Files.zip",
+        "note": "Includes the supplied .kicad_pcb, .kicad_sch, .kicad_pro, and .kicad_prl files, sym-lib-table, and the referenced ELEC240 symbol library. Original source files are preserved unchanged. Created in KiCad 10."
+      },
+      {
+        "title": "Schematic PDF",
+        "type": "file",
+        "path": "../assets/documents/projects/pcb-design/PCB-Design-Schematic.pdf",
+        "note": "Full-sheet schematic exported from KiCad for viewing without CAD software."
+      }
+    ]
+  },
+  {
+    "slug": "analog-circuit-design",
+    "title": "Analog Circuit Design and Characterization",
+    "category": "Circuits & hardware",
+    "tags": [
+      "LTspice",
+      "Analog circuits",
+      "Characterization"
+    ],
+    "description": "A future technical record of circuit analysis, SPICE simulation, and bench characterization.",
+    "status": "Project placeholder",
+    "overview": "This page is reserved for analog circuit design and characterization. LTspice is listed among my engineering tools; circuit-specific details and measurements are pending.",
+    "objectives": "To be added: circuit function, gain or filtering requirements, bandwidth, noise, and operating constraints.",
+    "specifications": "To be added: supply voltage, input range, load, component tolerances, and target operating points.",
+    "methodology": "To be added: hand calculations, topology and component selection, bias design, and tolerance analysis.",
+    "schematics": "To be added: circuit schematic, LTspice models, AC and transient analyses, and documented model assumptions.",
+    "hardware": "To be added: breadboard or PCB implementation, component list, layout considerations, and setup photographs.",
+    "testing": "To be added: measurement equipment, calibration, frequency response, transient behavior, and simulation comparison.",
+    "results": "No gain, bandwidth, noise, or measurement accuracy is claimed. Add measured results and lessons with supporting plots.",
+    "documents": [],
+    "visible": false
+  }
+]
