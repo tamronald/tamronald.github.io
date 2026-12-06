@@ -1,8 +1,7 @@
 # Ronald Tam — Engineering Portfolio
 
-A responsive engineering portfolio built with HTML, CSS, and vanilla JavaScript. The generated website has no runtime dependencies. Open `index.html` locally, or serve the project folder with a static web server.
+A engineering portfolio built with HTML, CSS, and vanilla JavaScript. Open `index.html` locally, or serve the project folder with a static web server.
 
-This README was recreated after the original file went missing. It describes the recovered project and its current build workflow.
 
 ## Project files
 
@@ -64,8 +63,4 @@ python tools/build.py --dist
 
 This refreshes `dist/` with the public website. Its asset and project folders are synchronized with the source, removing obsolete staged files while preserving source files. The packaging regression tests cover stale output, read-only output, and redirected output paths.
 
-## Content and distribution
 
-Project documents and images support the eight visible case studies. Keep original attribution and license notices. Distinguish research proposals, literature values, prototype work, and measured results when editing descriptions.
-
-Before making the research documents public, review the Tokyo manuscript and annotated draft: both contain a submission footer stating "Do not distribute." Their presence in this local project does not establish distribution clearance.
